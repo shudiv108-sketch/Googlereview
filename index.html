@@ -756,5 +756,48 @@
       renderTags();
     })();
   </script>
+  <script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+
+  // Map: logical name -> possible element IDs/selectors in your index.html
+  const buttonMap = {
+    review:   ['btn-review', 'review-btn', '[data-btn="review"]', 'a[href*="writereview"]'],
+    ig:       ['btn-ig', 'ig-btn', '[data-btn="ig"]', 'a[href*="instagram.com"]'],
+    whatsapp: ['btn-wa', 'wa-btn', 'btn-whatsapp', '[data-btn="whatsapp"]', 'a[href*="wa.me"]'],
+    web:      ['btn-web', 'web-btn', '[data-btn="web"]'],
+    contact:  ['btn-contact', 'contact-btn', '[data-btn="contact"]']
+  };
+
+  function hideKey(key) {
+    const targets = buttonMap[key] || [];
+    targets.forEach(sel => {
+      if (sel.startsWith('[') || sel.includes('[')) {
+        document.querySelectorAll(sel).forEach(el => { el.style.display = 'none'; });
+      } else {
+        const el = document.getElementById(sel);
+        if (el) el.style.display = 'none';
+      }
+    });
+  }
+
+  // 1. Explicit hide list from URL: ?hide=ig,web
+  const hideParam = (params.get('hide') || '')
+    .split(',')
+    .map(s => s.trim().toLowerCase())
+    .filter(Boolean);
+
+  hideParam.forEach(hideKey);
+
+  // 2. Auto-hide if ig/web/phone are missing or set to "none"/"0"
+  const ig = (params.get('ig') || '').trim();
+  const web = (params.get('web') || '').trim();
+  const phone = (params.get('phone') || '').trim();
+
+  if (!ig || ig === 'none' || ig === '0') hideKey('ig');
+  if (!web || web === 'none' || web === '0') hideKey('web');
+  if (!phone || phone === 'none' || phone === '0') hideKey('whatsapp');
+})();
+</script>
 </body>
 </html>
