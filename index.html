@@ -2,802 +2,846 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Digital Business Card</title>
-  <!-- Load Google Font: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstantRate</title>
   <style>
     :root {
-      --bg-cream: #F4F1EA;
-      --card-white: #FFFFFF;
-      --tile-bg: #F9F7F3;
-      --tile-hover: #F1EDE4;
-      --banner-color: #111111;
-      --text-main: #141414;
-      --text-muted: #6E6A63;
-      --star-gold: #FBBF24;
-      --star-empty: #E2DDD4;
+      --bg: #f1ece4;
+      --card: #ffffff;
+      --banner: #0d0d0d;
+      --row: #faf8f4;
+      --row-border: #f0ece4;
+      --row-hover: #f4f0e8;
+      --text: #111111;
+      --muted: #6e6e73;
+      --chevron: #8e8e93;
+      --gold: #f5b400;
+      --wa: #25d366;
     }
 
     * {
-      -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-cream);
-      color: var(--text-main);
       margin: 0;
       min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 20px 14px;
     }
 
-    /* Main Card Container */
-    .hub-card {
+    .card {
       width: 100%;
-      max-width: 410px;
-      background: var(--card-white);
-      border-radius: 30px;
+      max-width: 400px;
+      background: var(--card);
+      border-radius: 24px;
       overflow: hidden;
-      box-shadow:
-        0 20px 50px -15px rgba(20, 18, 12, 0.12),
-        0 2px 8px rgba(20, 18, 12, 0.04);
-      position: relative;
-      animation: cardEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
     }
 
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    .banner {
+      height: 112px;
+      background: var(--banner);
+      width: 100%;
     }
 
-    /* Top Dark Banner */
-    .hub-banner {
-      height: 132px;
-      background-color: var(--banner-color);
-      background-image: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.09) 0%, transparent 60%);
-      position: relative;
+    .profile {
+      text-align: center;
+      padding: 0 20px 18px;
+      margin-top: -54px;
     }
 
-    /* Overlapping Monogram Circle */
-    .monogram-badge {
-      width: 96px;
-      height: 96px;
-      border-radius: 9999px;
-      background: #FFFFFF;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.11);
-      border: 4px solid #FFFFFF;
+    .avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: #ffffff;
+      margin: 0 auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: -48px auto 14px auto;
-      position: relative;
-      z-index: 2;
-      font-size: 2.35rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: var(--text-main);
+      font-size: 46px;
+      font-weight: 900;
+      color: #111111;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
       user-select: none;
     }
 
-    /* Action Tiles */
-    .action-tile {
+    .shop-name {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .shop-sub {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .list {
+      padding: 4px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .row-btn {
+      width: 100%;
       display: flex;
       align-items: center;
       gap: 14px;
-      width: 100%;
-      padding: 13px 16px;
-      background: var(--tile-bg);
-      border: 1px solid rgba(20, 20, 20, 0.035);
-      border-radius: 18px;
+      background: var(--row);
+      border: 1px solid var(--row-border);
+      border-radius: 16px;
+      padding: 13px 15px;
       text-decoration: none;
-      color: inherit;
+      color: var(--text);
       cursor: pointer;
-      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease;
       text-align: left;
+      font-family: inherit;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
 
-    .action-tile:hover {
-      background: var(--tile-hover);
-      box-shadow: 0 4px 12px rgba(20, 18, 12, 0.045);
+    .row-btn:hover {
+      background: var(--row-hover);
     }
 
-    .action-tile:active {
-      transform: scale(0.98);
+    .row-btn:active {
+      transform: scale(0.99);
     }
 
-    .tile-icon-box {
-      width: 44px;
-      height: 44px;
+    .icon-box {
+      width: 46px;
+      height: 46px;
       border-radius: 13px;
-      background: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.045);
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
 
-    /* Modal Backdrop & Bottom Sheet */
-    .sheet-backdrop {
+    .row-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stars-inline {
+      color: var(--gold);
+      font-size: 15px;
+      letter-spacing: 2px;
+      margin-top: 2px;
+      line-height: 1;
+    }
+
+    .chevron {
+      font-size: 20px;
+      color: var(--chevron);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid #f0ece4;
+      padding: 13px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #8a8a8f;
+      text-transform: lowercase;
+    }
+
+    /* Review Modal */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 17, 17, 0.52);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.45);
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
+      padding: 18px;
       z-index: 50;
-      opacity: 0;
-      transition: opacity 0.22s ease;
     }
 
-    .sheet-backdrop.open {
+    .modal-backdrop.open {
       display: flex;
-      opacity: 1;
     }
 
-    .sheet-panel {
+    .modal {
       width: 100%;
-      max-width: 430px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #FFFFFF;
-      border-radius: 28px 28px 0 0;
-      padding: 12px 22px 28px 22px;
-      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18);
-      transform: translateY(100%);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
     }
 
-    @media (min-width: 640px) {
-      .sheet-backdrop {
-        align-items: center;
-        padding: 16px;
-      }
-      .sheet-panel {
-        border-radius: 26px;
-        transform: translateY(20px) scale(0.97);
-      }
-      .sheet-backdrop.open .sheet-panel {
-        transform: translateY(0) scale(1);
-      }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
     }
 
-    .sheet-backdrop.open .sheet-panel {
-      transform: translateY(0);
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
     }
 
-    /* Star Buttons */
+    .close-btn {
+      background: #f4f0e8;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      color: #333;
+      line-height: 1;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .star-picker {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 0 6px;
+    }
+
     .star-btn {
       background: transparent;
       border: none;
-      padding: 4px;
+      font-size: 38px;
+      color: #ddd6ca;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      padding: 2px;
+      line-height: 1;
+      transition: transform 0.12s ease, color 0.12s ease;
     }
 
-    .star-btn:hover,
-    .star-btn:active {
-      transform: scale(1.16);
+    .star-btn.active {
+      color: var(--gold);
+      transform: scale(1.08);
     }
 
-    .star-btn svg {
-      width: 38px;
-      height: 38px;
-      fill: var(--star-empty);
-      transition: fill 0.18s ease;
-    }
-
-    .star-btn.active svg {
-      fill: var(--star-gold);
-    }
-
-    /* AI Review Tag Pills */
-    .tag-pill {
-      padding: 7px 13px;
-      border-radius: 9999px;
-      font-size: 12.5px;
-      font-weight: 500;
-      border: 1px solid #E4DFD5;
-      background: #F9F7F3;
-      color: #3A3732;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      user-select: none;
-    }
-
-    .tag-pill.selected {
-      background: #141414;
-      color: #FFFFFF;
-      border-color: #141414;
-    }
-
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(24px);
-      background: #141414;
-      color: #FFFFFF;
-      padding: 11px 18px;
-      border-radius: 9999px;
+    .rating-status {
+      text-align: center;
       font-size: 13px;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.24s ease;
-      z-index: 100;
-      white-space: nowrap;
+      color: var(--muted);
+      min-height: 18px;
+      margin-bottom: 12px;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .draft-area {
+      display: none;
+    }
+
+    .draft-area.show {
+      display: block;
+    }
+
+    .draft-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .draft-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .regen-btn {
+      background: #f4f0e8;
+      border: 1px solid #e7e0d4;
+      color: #111;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 108px;
+      border-radius: 14px;
+      border: 1px solid #e3ddd2;
+      background: #faf8f4;
+      color: #111;
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+    }
+
+    .action-btn {
+      width: 100%;
+      margin-top: 10px;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .btn-dark {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #072011;
+    }
+
+    .toast {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: #16a34a;
+      min-height: 16px;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
+  <main class="card">
+    <div class="banner"></div>
 
-  <!-- Main Digital Business Card Hub -->
-  <main class="hub-card" id="hubCard">
-    <!-- Dark Top Banner -->
-    <div class="hub-banner" id="hubBanner"></div>
-
-    <!-- Overlapping Monogram Badge -->
-    <div class="monogram-badge" id="monogramBadge">S</div>
-
-    <!-- Shop Name & Subtitle -->
-    <div class="text-center px-6 pb-5">
-      <h1 class="text-[24px] font-extrabold tracking-tight text-[#141414] leading-tight" id="shopName">Shop</h1>
-      <p class="text-[13.5px] text-[#6E6A63] mt-1 font-normal" id="shopSub">Delhi • Open daily</p>
+    <div class="profile">
+      <div class="avatar" id="avatar-letter">S</div>
+      <h1 class="shop-name" id="shop-name">Shop</h1>
+      <p class="shop-sub" id="shop-sub">Delhi open daily</p>
     </div>
 
-    <!-- Action Tiles Stack -->
-    <div class="px-4 pb-5 space-y-2.5">
-      <!-- 1. Rate us on Google (Opens AI Review & Star Drawer) -->
-      <button type="button" class="action-tile" id="btnOpenReview">
-        <div class="tile-icon-box">
-          <!-- Google G Inline SVG -->
+    <div class="list" id="buttons-list">
+      <!-- 1. Google Reviews -->
+      <button type="button" class="row-btn" id="google-btn">
+        <div class="icon-box">
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
-            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            <path fill="#4285F4" d="M21.8 12.23c0-.68-.06-1.36-.18-2.02H12v3.83h5.5a4.7 4.7 0 0 1-2.04 3.09v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.46z"/>
+            <path fill="#34A853" d="M12 22c2.76 0 5.07-.91 6.76-2.47l-3.3-2.56c-.92.62-2.09.98-3.46.98-2.66 0-4.91-1.8-5.72-4.21H2.87v2.64A10 10 0 0 0 12 22z"/>
+            <path fill="#FBBC05" d="M6.28 13.74A6 6 0 0 1 5.96 12c0-.6.11-1.19.32-1.74V7.62H2.87A10 10 0 0 0 2 12c0 1.61.39 3.13 1.07 4.38l3.21-2.64z"/>
+            <path fill="#EA4335" d="M12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.06 2.98 14.75 2 12 2a10 10 0 0 0-9.13 5.62l3.41 2.64C7.09 7.85 9.34 6.05 12 6.05z"/>
           </svg>
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="text-[15px] font-bold text-[#141414] leading-snug">Rate us on Google</div>
-          <div class="flex items-center gap-0.5 mt-0.5" aria-label="5 stars">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
+        <div class="row-text">
+          <div class="row-title">Rate us on Google</div>
+          <div class="stars-inline">★★★★★</div>
         </div>
-        <svg class="text-[#9E9990] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        <span class="chevron">›</span>
       </button>
 
-      <!-- 2. Follow us (Instagram) -->
-      <a href="#" target="_blank" rel="noopener noreferrer" class="action-tile" id="btnInstagram">
-        <div class="tile-icon-box">
-          <!-- Instagram Inline SVG -->
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <!-- 2. Instagram -->
+      <a class="row-btn" id="ig-btn" rel="noopener noreferrer">
+        <div class="icon-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
             <defs>
               <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#FD5949"/>
-                <stop offset="50%" stop-color="#D6249F"/>
-                <stop offset="100%" stop-color="#285AEB"/>
+                <stop offset="0%" stop-color="#feda75"/>
+                <stop offset="25%" stop-color="#fa7e1e"/>
+                <stop offset="50%" stop-color="#d62976"/>
+                <stop offset="75%" stop-color="#962fbf"/>
+                <stop offset="100%" stop-color="#4f5bd5"/>
               </linearGradient>
             </defs>
-            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igGrad)" stroke-width="2.2"/>
-            <circle cx="12" cy="12" r="4.2" stroke="url(#igGrad)" stroke-width="2.2"/>
-            <circle cx="17.5" cy="6.6" r="1.3" fill="url(#igGrad)"/>
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/>
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/>
+            <circle cx="17.5" cy="6.6" r="1.2" fill="url(#igGrad)"/>
           </svg>
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="text-[15px] font-bold text-[#141414] leading-snug">Follow us</div>
-          <div class="text-[12.5px] text-[#6E6A63] truncate" id="igHandleText">Instagram • @shop.delhi</div>
+        <div class="row-text">
+          <div class="row-title">Follow us</div>
+          <div class="row-sub" id="ig-sub">Instagram</div>
         </div>
-        <svg class="text-[#9E9990] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        <span class="chevron">›</span>
       </a>
 
-      <!-- 3. Chat with us (WhatsApp) -->
-      <a href="#" target="_blank" rel="noopener noreferrer" class="action-tile" id="btnWhatsApp">
-        <div class="tile-icon-box">
-          <!-- WhatsApp Inline SVG -->
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.69 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29z"/>
+      <!-- 3. WhatsApp -->
+      <a class="row-btn" id="wa-btn" target="_blank" rel="noopener noreferrer">
+        <div class="icon-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5a9.3 9.3 0 0 0-8 14l-1 4.2 4.3-1.1A9.3 9.3 0 1 0 12 2.5Z" stroke="#25D366" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9.1 8.4c-.2-.5-.4-.5-.7-.5h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.3s1 2.6 1.1 2.8c.2.2 2 3.1 4.9 4.2 2.4.9 2.9.7 3.4.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.7-.4l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.5-.5c.1-.2.2-.3.3-.5v-.5l-.7-1.7Z" fill="#25D366"/>
           </svg>
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="text-[15px] font-bold text-[#141414] leading-snug">Chat with us</div>
-          <div class="text-[12.5px] text-[#6E6A63] truncate">WhatsApp</div>
+        <div class="row-text">
+          <div class="row-title">Chat with us</div>
+          <div class="row-sub">WhatsApp</div>
         </div>
-        <svg class="text-[#9E9990] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        <span class="chevron">›</span>
       </a>
 
       <!-- 4. Website -->
-      <a href="#" target="_blank" rel="noopener noreferrer" class="action-tile" id="btnWebsite">
-        <div class="tile-icon-box">
-          <!-- Link Inline SVG -->
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <a class="row-btn" id="web-btn" target="_blank" rel="noopener noreferrer">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
           </svg>
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="text-[15px] font-bold text-[#141414] leading-snug">Website</div>
-          <div class="text-[12.5px] text-[#6E6A63] truncate" id="webDomainText">shop.example.com</div>
+        <div class="row-text">
+          <div class="row-title">Website</div>
+          <div class="row-sub" id="web-sub">Visit our website</div>
         </div>
-        <svg class="text-[#9E9990] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        <span class="chevron">›</span>
       </a>
 
-      <!-- 5. Save our contact (.vcf generator) -->
-      <button type="button" class="action-tile" id="btnSaveContact">
-        <div class="tile-icon-box">
-          <!-- Contact Card Inline SVG -->
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="2" width="16" height="20" rx="2.5"/>
-            <circle cx="12" cy="10" r="2.8"/>
-            <path d="M8 17c0-1.9 1.8-3 4-3s4 1.1 4 3"/>
-            <line x1="2" y1="7" x2="4" y2="7"/>
+      <!-- 5. Save Contact -->
+      <button type="button" class="row-btn" id="contact-btn">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2.5"/>
+            <circle cx="12" cy="10" r="2.5"/>
+            <path d="M8.5 16.5c.8-1.6 2.1-2.5 3.5-2.5s2.7.9 3.5 2.5"/>
+            <line x1="2" y1="8" x2="4" y2="8"/>
             <line x1="2" y1="12" x2="4" y2="12"/>
-            <line x1="2" y1="17" x2="4" y2="17"/>
+            <line x1="2" y1="16" x2="4" y2="16"/>
           </svg>
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="text-[15px] font-bold text-[#141414] leading-snug">Save our contact</div>
-          <div class="text-[12.5px] text-[#6E6A63] truncate">Adds us to your phone</div>
+        <div class="row-text">
+          <div class="row-title">Save our contact</div>
+          <div class="row-sub">Adds us to your phone</div>
         </div>
-        <svg class="text-[#9E9990] flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        <span class="chevron">›</span>
       </button>
     </div>
 
-    <!-- Subtle Footer -->
-    <div class="border-t border-[#F0ECE4] py-3.5 text-center">
-      <span class="text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#8E8980]">Smart Tap Card</span>
-    </div>
+    <div class="footer" id="footer-brand">instantrate</div>
   </main>
 
-  <!-- Interactive Rating & AI Review Bottom Sheet -->
-  <div class="sheet-backdrop" id="reviewBackdrop" aria-hidden="true">
-    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-      <!-- Grab handle -->
-      <div class="w-10 h-1 bg-[#E0DBD1] rounded-full mx-auto mb-3"></div>
-
-      <!-- Sheet Header -->
-      <div class="flex items-start justify-between gap-3 mb-2">
-        <div>
-          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F4F1EA] text-[#555048] mb-1.5" id="sheetBadge">Customer Feedback</span>
-          <h2 class="text-[19px] font-extrabold text-[#141414] leading-snug" id="sheetTitle">Rate your experience</h2>
-        </div>
-        <button type="button" id="btnCloseSheet" class="w-8 h-8 rounded-full bg-[#F4F1EA] flex items-center justify-center text-[#555048] hover:bg-[#E7E2D8] transition flex-shrink-0" aria-label="Close">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
+  <!-- Rating & Review Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 class="modal-title" id="modal-title">Rate your experience</h2>
+        <button type="button" class="close-btn" id="close-modal" aria-label="Close">×</button>
       </div>
+      <p class="modal-sub" id="modal-sub">Tap a star below</p>
 
-      <!-- 5 Interactive Stars -->
-      <div class="flex items-center justify-center gap-1.5 py-3" id="starContainer">
-        <button type="button" class="star-btn" data-star="1" aria-label="1 star">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </button>
-        <button type="button" class="star-btn" data-star="2" aria-label="2 stars">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </button>
-        <button type="button" class="star-btn" data-star="3" aria-label="3 stars">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </button>
-        <button type="button" class="star-btn" data-star="4" aria-label="4 stars">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </button>
-        <button type="button" class="star-btn" data-star="5" aria-label="5 stars">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </button>
-      </div>
+      <div class="star-picker" id="star-picker"></div>
+      <div class="rating-status" id="rating-status"></div>
 
-      <p class="text-center text-[13px] text-[#6E6A63] mb-4" id="starHint">Tap a star to leave a quick review</p>
-
-      <!-- Positive Flow (4–5 Stars): AI Review Generator -->
-      <div id="positiveFlow" class="hidden space-y-3.5">
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-[12.5px] font-semibold text-[#3A3732]">Select what you liked:</span>
-            <button type="button" id="btnRegenerate" class="text-[12px] font-semibold text-[#141414] flex items-center gap-1 hover:opacity-75 transition">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
-              Regenerate
-            </button>
-          </div>
-          <div class="flex flex-wrap gap-1.5" id="tagsContainer"></div>
+      <div class="draft-area" id="draft-area">
+        <div class="draft-bar" id="prompt-bar">
+          <span class="draft-label">Suggested review (editable)</span>
+          <button type="button" class="regen-btn" id="regen-btn">New Draft</button>
         </div>
-
-        <div>
-          <label for="aiDraftBox" class="block text-[12px] font-medium text-[#6E6A63] mb-1.5">AI-suggested review (you can edit):</label>
-          <textarea id="aiDraftBox" rows="3" class="w-full rounded-2xl border border-[#E4DFD5] bg-[#F9F7F3] p-3 text-[13.5px] text-[#141414] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#141414]/15 resize-none"></textarea>
-        </div>
-
-        <button type="button" id="btnCopyPost" class="w-full py-3.5 rounded-2xl bg-[#141414] text-white font-semibold text-[14.5px] hover:bg-[#2a2a2a] active:scale-[0.99] transition flex items-center justify-center gap-2 shadow-sm">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copy Review &amp; Post on Google
-        </button>
-      </div>
-
-      <!-- Negative Flow (1–3 Stars): Private WhatsApp Feedback -->
-      <div id="negativeFlow" class="hidden space-y-3">
-        <div class="rounded-2xl bg-[#FEF6EE] border border-[#F5DEC4] p-3.5">
-          <p class="text-[13.5px] font-semibold text-[#7A3E0A]">We're sorry it wasn't 5 stars.</p>
-          <p class="text-[12.5px] text-[#8F5320] mt-0.5">How can we improve? Your feedback goes directly to the owner privately.</p>
-        </div>
-
-        <textarea id="privateMsgBox" rows="3" placeholder="Tell us what went wrong so we can fix it..." class="w-full rounded-2xl border border-[#E4DFD5] bg-[#F9F7F3] p-3 text-[13.5px] text-[#141414] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#141414]/15 resize-none"></textarea>
-
-        <button type="button" id="btnSendPrivate" class="w-full py-3.5 rounded-2xl bg-[#25D366] text-white font-semibold text-[14.5px] hover:bg-[#20bd5b] active:scale-[0.99] transition flex items-center justify-center gap-2 shadow-sm">
-          Send Private Feedback
-        </button>
-
-        <p id="privateConfirm" class="hidden text-center text-[13px] font-medium text-[#15803D] pt-1">Thank you! Your feedback has been noted.</p>
+        <textarea id="review-text" placeholder="Write your feedback here..."></textarea>
+        <button type="button" class="action-btn btn-dark hidden" id="google-submit-btn">Copy &amp; Open Google Review</button>
+        <a class="action-btn btn-wa hidden" id="wa-feedback-btn" target="_blank" rel="noopener noreferrer">Send Private Feedback on WhatsApp</a>
+        <div class="toast" id="toast"></div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast">Copied! Opening Google Review...</div>
-
   <script>
     (function () {
-      // -----------------------------------------------------------
-      // 1. Read URL Parameters (with clean fallback defaults)
-      // -----------------------------------------------------------
       const params = new URLSearchParams(window.location.search);
 
-      const config = {
-        name: params.get('name') || 'Shop',
-        sub: params.get('sub') || 'Delhi • Open daily',
-        type: (params.get('type') || 'general').toLowerCase(),
-        link: params.get('link') || 'https://search.google.com/local/writereview?placeid=ChIJG8EOy739DDkROxwn0ui1YCw',
-        phone: (params.get('phone') || '919811000000').replace(/\D/g, ''),
-        ig: params.get('ig') || '@shop.delhi',
-        web: params.get('web') || 'https://shop.example.com',
-        color: params.get('color') || ''
+      const shopName = (params.get("name") || "Shop").trim();
+      const shopSub = (params.get("sub") || "Delhi open daily").trim();
+      const rawType = (params.get("type") || "shop").toLowerCase().trim();
+      const phoneRaw = (params.get("phone") || "").replace(/\D/g, "");
+      const webRaw = (params.get("web") || "").trim();
+      const igRaw = (params.get("ig") || "").trim();
+      const placeId = (params.get("placeid") || "").trim();
+      const directLink = (params.get("link") || "").trim();
+
+      // Hide controls via URL: ?hide=web,ig,wa,contact,google,prompt
+      const hideSet = new Set(
+        (params.get("hide") || "")
+          .toLowerCase()
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+      );
+
+      // ?prompt=0 or ?hide=prompt -> keeps all buttons intact, hides AI draft box (only stars flow)
+      const promptHidden =
+        params.get("prompt") === "0" ||
+        hideSet.has("prompt") ||
+        hideSet.has("ai");
+
+      // Parse Instagram handle cleanly so profile opens directly
+      function parseInstagram(input) {
+        if (!input) return { handle: "", url: "" };
+        let cleaned = input.trim().split("?")[0].split("#")[0];
+        let handle = "";
+        if (/^https?:\/\//i.test(cleaned) || cleaned.includes("instagram.com/")) {
+          const m = cleaned.match(/instagram\.com\/([^/?#]+)/i);
+          handle = m && m[1] ? m[1] : "";
+        } else {
+          handle = cleaned.replace(/^@/, "").replace(/\/+$/, "");
+        }
+        handle = handle.trim();
+        return {
+          handle,
+          url: handle ? `https://www.instagram.com/${encodeURIComponent(handle)}/` : ""
+        };
+      }
+
+      function formatDisplayUrl(url) {
+        return url.replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/$/, "");
+      }
+
+      const igInfo = parseInstagram(igRaw);
+      const googleReviewUrl =
+        directLink ||
+        (placeId
+          ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`
+          : "");
+
+      // Header & avatar
+      document.title = `${shopName} — InstantRate`;
+      document.getElementById("avatar-letter").textContent = (shopName[0] || "S").toUpperCase();
+      document.getElementById("shop-name").textContent = shopName;
+      document.getElementById("shop-sub").textContent = shopSub;
+
+      // Buttons
+      const googleBtn = document.getElementById("google-btn");
+      const igBtn = document.getElementById("ig-btn");
+      const waBtn = document.getElementById("wa-btn");
+      const webBtn = document.getElementById("web-btn");
+      const contactBtn = document.getElementById("contact-btn");
+
+      // Instagram link with Android intent deep-link to exact profile
+      if (igInfo.url && !hideSet.has("ig") && !hideSet.has("instagram")) {
+        igBtn.href = igInfo.url;
+        document.getElementById("ig-sub").textContent = `Instagram · @${igInfo.handle}`;
+        igBtn.addEventListener("click", (e) => {
+          const isAndroid = /Android/i.test(navigator.userAgent || "");
+          if (isAndroid) {
+            e.preventDefault();
+            window.location.href =
+              `intent://www.instagram.com/${igInfo.handle}/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=${encodeURIComponent(igInfo.url)};end`;
+          }
+        });
+      } else {
+        igBtn.classList.add("hidden");
+      }
+
+      // WhatsApp button
+      if (phoneRaw && !hideSet.has("wa") && !hideSet.has("whatsapp")) {
+        waBtn.href = `https://wa.me/${phoneRaw}`;
+      } else {
+        waBtn.classList.add("hidden");
+      }
+
+      // Website button
+      if (webRaw && !hideSet.has("web") && !hideSet.has("website")) {
+        const finalWeb = /^https?:\/\//i.test(webRaw) ? webRaw : `https://${webRaw}`;
+        webBtn.href = finalWeb;
+        document.getElementById("web-sub").textContent = formatDisplayUrl(finalWeb);
+      } else {
+        webBtn.classList.add("hidden");
+      }
+
+      // Save contact (.vcf download)
+      if (phoneRaw && !hideSet.has("contact") && !hideSet.has("call")) {
+        contactBtn.addEventListener("click", () => {
+          const vcard = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            `FN:${shopName}`,
+            `ORG:${shopName}`,
+            `TEL;TYPE=CELL:+${phoneRaw}`,
+            webRaw ? `URL:${/^https?:\/\//i.test(webRaw) ? webRaw : "https://" + webRaw}` : "",
+            "END:VCARD"
+          ].filter(Boolean).join("\r\n");
+
+          const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${shopName.replace(/[^a-z0-9]+/gi, "_")}.vcf`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        });
+      } else {
+        contactBtn.classList.add("hidden");
+      }
+
+      // Google button hide option
+      if (hideSet.has("google") || hideSet.has("review")) {
+        googleBtn.classList.add("hidden");
+      }
+
+      // 1,000+ unique review generator across cafe, salon, restaurant, clinic, opticals, shop
+      const openings = [
+        `Had a really great experience at ${shopName}.`,
+        `Visited ${shopName} today and was genuinely impressed.`,
+        `Super happy with my visit to ${shopName}!`,
+        `Honestly one of the better places around—${shopName}.`,
+        `Stopped by ${shopName} and everything went smoothly.`,
+        `Totally worth visiting ${shopName}.`,
+        `Great experience at ${shopName} from start to finish.`,
+        `Really liked the overall experience at ${shopName}.`
+      ];
+
+      const staffLines = [
+        "The staff was polite, warm, and genuinely helpful.",
+        "Everyone was courteous and quick to assist without rushing.",
+        "Service was smooth, organized, and very welcoming.",
+        "Really appreciated the polite attitude and clear guidance from the team.",
+        "Friendly staff who actually listen and help properly.",
+        "Customer service here feels honest and well managed."
+      ];
+
+      const closings = [
+        "Definitely coming back again soon!",
+        "Easy 5 stars from my side.",
+        "Would happily recommend this place to friends and family.",
+        "Glad I tried them—will visit again.",
+        "Consistent quality, keep it up!",
+        "Definitely worth checking out if you're nearby."
+      ];
+
+      const typeBanks = {
+        cafe: [
+          "The coffee tasted fresh and well balanced.",
+          "Loved the cozy seating and relaxed cafe vibe.",
+          "Snacks came out warm and nicely prepared.",
+          "Great spot to sit back with friends and unwind.",
+          "Clean tables, quick service, and fair pricing."
+        ],
+        salon: [
+          "Very hygienic setup with clean tools throughout.",
+          "The stylist listened carefully and gave a neat finish.",
+          "Comfortable grooming session with zero pushy upsells.",
+          "Loved the attention to detail and styling quality.",
+          "Came out looking fresh—great value for money."
+        ],
+        restaurant: [
+          "Food arrived hot, fresh, and full of flavor.",
+          "Portion sizes were generous and nicely balanced.",
+          "Clean dining space with a comfortable family vibe.",
+          "Quick table service and consistent taste throughout.",
+          "Really good quality dishes at reasonable prices."
+        ],
+        clinic: [
+          "The doctor explained everything patiently without rushing.",
+          "Clean waiting area and punctual appointment handling.",
+          "Felt genuinely cared for with clear follow-up advice.",
+          "Calm, reassuring environment that puts patients at ease.",
+          "Transparent process and very professional care."
+        ],
+        opticals: [
+          "Accurate eye checkup and really helpful frame suggestions.",
+          "Great collection of lightweight, stylish eyewear frames.",
+          "Clear guidance on lenses suited for daily screen use and glare.",
+          "Proper frame fitting and comfortable adjustment.",
+          "Fair pricing on both eyewear and quality lenses."
+        ],
+        shop: [
+          "Good quality products and a very neat display.",
+          "Easy, hassle-free billing and genuine suggestions.",
+          "Nice variety in stock with fair pricing.",
+          "Everything felt well organized and reliable.",
+          "Smooth buying experience from start to finish."
+        ]
       };
 
-      // Category metadata & AI review tags
-      const CATEGORIES = {
-        clinic: {
-          badge: 'Clinic Feedback',
-          tags: ['Clean clinic', 'Polite doctor', 'Painless treatment', 'Short waiting time', 'Helpful staff', 'Fair charges']
-        },
-        salon: {
-          badge: 'Salon Feedback',
-          tags: ['Best haircut', 'Hygienic setup', 'Friendly staff', 'Great styling', 'Worth the price', 'Relaxing ambience']
-        },
-        cafe: {
-          badge: 'Cafe & Dining',
-          tags: ['Delicious food', 'Great coffee', 'Nice ambience', 'Quick service', 'Friendly staff', 'Good value']
-        },
-        gym: {
-          badge: 'Fitness & Gym',
-          tags: ['Well-equipped', 'Helpful trainers', 'Clean space', 'Great vibe', 'Affordable plans', 'Good crowd']
-        },
-        general: {
-          badge: 'Customer Feedback',
-          tags: ['Great service', 'Friendly staff', 'Fair pricing', 'Quick response', 'Quality work', 'Highly recommended']
+      const activeType = typeBanks[rawType] ? rawType : "shop";
+      const usedReviews = new Set(
+        JSON.parse(sessionStorage.getItem("ir_used_reviews") || "[]")
+      );
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function generateUniqueReview() {
+        const specific = typeBanks[activeType];
+        for (let i = 0; i < 30; i++) {
+          const line1 = pick(openings);
+          const line2 = pick(specific);
+          const line3 = pick(staffLines);
+          const line4 = pick(closings);
+          const extra = Math.random() > 0.45 ? pick(specific.filter((x) => x !== line2)) : "";
+          const text = [line1, line2, extra, line3, line4].filter(Boolean).join(" ");
+          if (!usedReviews.has(text)) {
+            usedReviews.add(text);
+            const arr = Array.from(usedReviews).slice(-25);
+            sessionStorage.setItem("ir_used_reviews", JSON.stringify(arr));
+            return text;
+          }
         }
-      };
-
-      const categoryData = CATEGORIES[config.type] || CATEGORIES.general;
-
-      // -----------------------------------------------------------
-      // 2. Populate Main Hub UI
-      // -----------------------------------------------------------
-      document.title = config.name + ' — Digital Card';
-      document.getElementById('shopName').textContent = config.name;
-      document.getElementById('shopSub').textContent = config.sub;
-      document.getElementById('sheetBadge').textContent = categoryData.badge;
-
-      // Auto-generate monogram letter from shop name
-      const monogram = config.name.trim().charAt(0).toUpperCase() || 'S';
-      document.getElementById('monogramBadge').textContent = monogram;
-
-      // Optional custom banner accent color
-      if (config.color) {
-        const cleanColor = config.color.startsWith('#') ? config.color : '#' + config.color;
-        document.documentElement.style.setProperty('--banner-color', cleanColor);
+        return `${pick(openings)} ${pick(specific)} ${pick(staffLines)} ${pick(closings)}`;
       }
 
-      // Instagram tile setup
-      const btnInstagram = document.getElementById('btnInstagram');
-      if (params.has('ig') && params.get('ig').trim() === '') {
-        btnInstagram.classList.add('hidden');
-      } else {
-        const handleClean = config.ig.replace(/^@/, '').trim();
-        document.getElementById('igHandleText').textContent = 'Instagram • @' + handleClean;
-        btnInstagram.href = 'https://instagram.com/' + encodeURIComponent(handleClean);
-      }
-
-      // WhatsApp tile setup
-      const btnWhatsApp = document.getElementById('btnWhatsApp');
-      if (config.phone) {
-        const waIntro = encodeURIComponent('Hi ' + config.name + ', I found you via your Smart Card.');
-        btnWhatsApp.href = 'https://wa.me/' + config.phone + '?text=' + waIntro;
-      } else {
-        btnWhatsApp.classList.add('hidden');
-      }
-
-      // Website tile setup
-      const btnWebsite = document.getElementById('btnWebsite');
-      if (params.has('web') && params.get('web').trim() === '') {
-        btnWebsite.classList.add('hidden');
-      } else {
-        let webUrl = config.web.trim();
-        if (!/^https?:\/\//i.test(webUrl)) {
-          webUrl = 'https://' + webUrl;
-        }
-        btnWebsite.href = webUrl;
-        const cleanDomain = webUrl.replace(/^https?:\/\//i, '').replace(/\/$/, '');
-        document.getElementById('webDomainText').textContent = cleanDomain;
-      }
-
-      // Save Contact (.vcf file download)
-      document.getElementById('btnSaveContact').addEventListener('click', function () {
-        let webUrl = config.web.trim();
-        if (webUrl && !/^https?:\/\//i.test(webUrl)) {
-          webUrl = 'https://' + webUrl;
-        }
-        const vcfLines = [
-          'BEGIN:VCARD',
-          'VERSION:3.0',
-          'FN:' + config.name,
-          'ORG:' + config.name,
-          config.phone ? 'TEL;TYPE=CELL:+' + config.phone : '',
-          webUrl ? 'URL:' + webUrl : '',
-          'NOTE:' + config.sub,
-          'END:VCARD'
-        ].filter(Boolean).join('\r\n');
-
-        const blob = new Blob([vcfLines], { type: 'text/vcard;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = config.name.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.vcf';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Contact card downloaded!');
-      });
-
-      // -----------------------------------------------------------
-      // 3. Toast Helper
-      // -----------------------------------------------------------
-      let toastTimer;
-      function showToast(msg) {
-        const toast = document.getElementById('toast');
-        toast.textContent = msg;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove('show');
-        }, 2600);
-      }
-
-      // -----------------------------------------------------------
-      // 4. Interactive Rating & AI Review Drawer Logic
-      // -----------------------------------------------------------
-      const backdrop = document.getElementById('reviewBackdrop');
-      const starBtns = document.querySelectorAll('.star-btn');
-      const starHint = document.getElementById('starHint');
-      const positiveFlow = document.getElementById('positiveFlow');
-      const negativeFlow = document.getElementById('negativeFlow');
-      const tagsContainer = document.getElementById('tagsContainer');
-      const aiDraftBox = document.getElementById('aiDraftBox');
-      const privateConfirm = document.getElementById('privateConfirm');
+      // Modal & Stars Logic
+      const backdrop = document.getElementById("modal-backdrop");
+      const closeModalBtn = document.getElementById("close-modal");
+      const starPicker = document.getElementById("star-picker");
+      const ratingStatus = document.getElementById("rating-status");
+      const draftArea = document.getElementById("draft-area");
+      const promptBar = document.getElementById("prompt-bar");
+      const reviewText = document.getElementById("review-text");
+      const regenBtn = document.getElementById("regen-btn");
+      const googleSubmitBtn = document.getElementById("google-submit-btn");
+      const waFeedbackBtn = document.getElementById("wa-feedback-btn");
+      const toastEl = document.getElementById("toast");
 
       let selectedRating = 0;
-      let selectedTags = new Set([categoryData.tags[0], categoryData.tags[1]]);
-      let templateIndex = 0;
 
-      // Render selectable tag pills
-      function renderTags() {
-        tagsContainer.innerHTML = '';
-        categoryData.tags.forEach(function (tag) {
-          const pill = document.createElement('button');
-          pill.type = 'button';
-          pill.className = 'tag-pill' + (selectedTags.has(tag) ? ' selected' : '');
-          pill.textContent = tag;
-          pill.addEventListener('click', function () {
-            if (selectedTags.has(tag)) {
-              selectedTags.delete(tag);
-            } else {
-              selectedTags.add(tag);
-            }
-            pill.classList.toggle('selected');
-            updateAIDraft();
-          });
-          tagsContainer.appendChild(pill);
-        });
+      function resetModal() {
+        selectedRating = 0;
+        ratingStatus.textContent = "";
+        toastEl.textContent = "";
+        draftArea.classList.remove("show");
+        googleSubmitBtn.classList.add("hidden");
+        waFeedbackBtn.classList.add("hidden");
+        reviewText.value = "";
+        document.querySelectorAll(".star-btn").forEach((b) => b.classList.remove("active"));
       }
 
-      // Natural human-sounding AI review templates
-      function updateAIDraft() {
-        const tagsArr = Array.from(selectedTags);
-        const tagText = tagsArr.length > 0
-          ? tagsArr.map(function (t) { return t.toLowerCase(); }).join(', ')
-          : 'overall experience';
-        const shop = config.name;
-        const stars = selectedRating || 5;
-
-        const templates = [
-          'Had a really great experience at ' + shop + '! Especially loved the ' + tagText + '. Definitely giving ' + stars + ' stars and recommending it to everyone.',
-          'Visited ' + shop + ' recently and I am very satisfied. The ' + tagText + ' stood out the most. Will surely visit again!',
-          'Truly happy with ' + shop + '. From ' + tagText + ' to the hospitality, everything was smooth and professional. ' + stars + '/5 experience!',
-          'One of the best experiences I have had at ' + shop + '. Really appreciated the ' + tagText + '. Keep up the great work!'
-        ];
-
-        aiDraftBox.value = templates[templateIndex % templates.length];
+      function openModal() {
+        resetModal();
+        backdrop.classList.add("open");
       }
 
-      function setRating(rating) {
+      function closeModal() {
+        backdrop.classList.remove("open");
+      }
+
+      googleBtn.addEventListener("click", openModal);
+      closeModalBtn.addEventListener("click", closeModal);
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeModal();
+      });
+
+      function selectStar(rating) {
         selectedRating = rating;
-        privateConfirm.classList.add('hidden');
-
-        starBtns.forEach(function (btn) {
-          const val = parseInt(btn.getAttribute('data-star'), 10);
-          btn.classList.toggle('active', val <= rating);
+        toastEl.textContent = "";
+        document.querySelectorAll(".star-btn").forEach((b, idx) => {
+          b.classList.toggle("active", idx < rating);
         });
 
         if (rating >= 4) {
-          starHint.textContent = rating === 5 ? 'Awesome! Glad you loved it.' : 'Thank you! Share what stood out.';
-          positiveFlow.classList.remove('hidden');
-          negativeFlow.classList.add('hidden');
-          updateAIDraft();
+          // If AI prompt is hidden via ?prompt=0 or ?hide=prompt -> redirect directly after tapping 4-5 stars
+          if (promptHidden) {
+            ratingStatus.textContent = `Thanks for ${rating} stars! Opening Google Reviews...`;
+            draftArea.classList.remove("show");
+            if (googleReviewUrl) {
+              setTimeout(() => {
+                window.location.href = googleReviewUrl;
+              }, 250);
+            }
+            return;
+          }
+
+          ratingStatus.textContent = `${rating} stars — ready to post on Google`;
+          promptBar.classList.remove("hidden");
+          draftArea.classList.add("show");
+          waFeedbackBtn.classList.add("hidden");
+          googleSubmitBtn.classList.remove("hidden");
+          reviewText.value = generateUniqueReview();
         } else {
-          starHint.textContent = 'We value your honest feedback.';
-          positiveFlow.classList.add('hidden');
-          negativeFlow.classList.remove('hidden');
+          ratingStatus.textContent = `${rating} stars — share private feedback with ${shopName}`;
+          promptBar.classList.add("hidden");
+          draftArea.classList.add("show");
+          googleSubmitBtn.classList.add("hidden");
+          reviewText.value = "";
+          reviewText.placeholder = "Tell us what went wrong so we can fix it...";
+          if (phoneRaw) {
+            waFeedbackBtn.classList.remove("hidden");
+          }
         }
       }
 
-      starBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setRating(parseInt(btn.getAttribute('data-star'), 10));
-        });
-      });
-
-      document.getElementById('btnRegenerate').addEventListener('click', function () {
-        templateIndex += 1;
-        updateAIDraft();
-      });
-
-      // Copy text helper with execCommand fallback for iFrames
-      function copyTextToClipboard(text) {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.setAttribute('readonly', '');
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        try {
-          document.execCommand('copy');
-        } catch (err) {
-          // Ignore silently if blocked
-        }
-        document.body.removeChild(temp);
+      for (let i = 1; i <= 5; i++) {
+        const star = document.createElement("button");
+        star.type = "button";
+        star.className = "star-btn";
+        star.textContent = "★";
+        star.setAttribute("aria-label", `${i} stars`);
+        star.addEventListener("click", () => selectStar(i));
+        starPicker.appendChild(star);
       }
 
-      // Copy Review & Open Google Review Link
-      document.getElementById('btnCopyPost').addEventListener('click', function () {
-        const reviewText = aiDraftBox.value.trim();
-        if (reviewText) {
-          copyTextToClipboard(reviewText);
-        }
-        showToast('Review copied! Opening Google...');
-        setTimeout(function () {
-          window.open(config.link, '_blank', 'noopener,noreferrer');
-        }, 450);
+      regenBtn.addEventListener("click", () => {
+        reviewText.value = generateUniqueReview();
+        toastEl.textContent = "New unique draft generated";
       });
 
-      // Send Private Feedback to Owner WhatsApp
-      document.getElementById('btnSendPrivate').addEventListener('click', function () {
-        const msg = document.getElementById('privateMsgBox').value.trim();
-        if (!msg) {
-          showToast('Please write a short note first');
-          return;
+      googleSubmitBtn.addEventListener("click", async () => {
+        const text = reviewText.value.trim();
+        if (text && navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            toastEl.textContent = "Copied! Opening Google Reviews...";
+          } catch (_) {
+            toastEl.textContent = "Opening Google Reviews...";
+          }
         }
-        if (config.phone) {
-          const fullText = 'Private Feedback for ' + config.name + ' (' + selectedRating + ' Star): ' + msg;
-          const waUrl = 'https://wa.me/' + config.phone + '?text=' + encodeURIComponent(fullText);
-          window.open(waUrl, '_blank', 'noopener,noreferrer');
-          showToast('Opening WhatsApp...');
-        } else {
-          privateConfirm.classList.remove('hidden');
+        if (googleReviewUrl) {
+          window.open(googleReviewUrl, "_blank", "noopener,noreferrer");
         }
       });
 
-      // Open / Close Drawer
-      function openSheet() {
-        backdrop.classList.add('open');
-        backdrop.setAttribute('aria-hidden', 'false');
-      }
-
-      function closeSheet() {
-        backdrop.classList.remove('open');
-        backdrop.setAttribute('aria-hidden', 'true');
-      }
-
-      document.getElementById('btnOpenReview').addEventListener('click', openSheet);
-      document.getElementById('btnCloseSheet').addEventListener('click', closeSheet);
-      backdrop.addEventListener('click', function (e) {
-        if (e.target === backdrop) {
-          closeSheet();
-        }
+      waFeedbackBtn.addEventListener("click", () => {
+        if (!phoneRaw) return;
+        const note = reviewText.value.trim() || "Need support";
+        const msg = encodeURIComponent(
+          `Hi ${shopName}, I rated ${selectedRating}/5. Feedback: ${note}`
+        );
+        waFeedbackBtn.href = `https://wa.me/${phoneRaw}?text=${msg}`;
       });
-
-      // Initialize tags
-      renderTags();
     })();
   </script>
-  <script>
-(function () {
-  const params = new URLSearchParams(window.location.search);
-
-  // Map: logical name -> possible element IDs/selectors in your index.html
-  const buttonMap = {
-    review:   ['btn-review', 'review-btn', '[data-btn="review"]', 'a[href*="writereview"]'],
-    ig:       ['btn-ig', 'ig-btn', '[data-btn="ig"]', 'a[href*="instagram.com"]'],
-    whatsapp: ['btn-wa', 'wa-btn', 'btn-whatsapp', '[data-btn="whatsapp"]', 'a[href*="wa.me"]'],
-    web:      ['btn-web', 'web-btn', '[data-btn="web"]'],
-    contact:  ['btn-contact', 'contact-btn', '[data-btn="contact"]']
-  };
-
-  function hideKey(key) {
-    const targets = buttonMap[key] || [];
-    targets.forEach(sel => {
-      if (sel.startsWith('[') || sel.includes('[')) {
-        document.querySelectorAll(sel).forEach(el => { el.style.display = 'none'; });
-      } else {
-        const el = document.getElementById(sel);
-        if (el) el.style.display = 'none';
-      }
-    });
-  }
-
-  // 1. Explicit hide list from URL: ?hide=ig,web
-  const hideParam = (params.get('hide') || '')
-    .split(',')
-    .map(s => s.trim().toLowerCase())
-    .filter(Boolean);
-
-  hideParam.forEach(hideKey);
-
-  // 2. Auto-hide if ig/web/phone are missing or set to "none"/"0"
-  const ig = (params.get('ig') || '').trim();
-  const web = (params.get('web') || '').trim();
-  const phone = (params.get('phone') || '').trim();
-
-  if (!ig || ig === 'none' || ig === '0') hideKey('ig');
-  if (!web || web === 'none' || web === '0') hideKey('web');
-  if (!phone || phone === 'none' || phone === '0') hideKey('whatsapp');
-})();
-</script>
 </body>
 </html>
