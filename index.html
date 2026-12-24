@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>InstantRate</title>
   <style>
     :root {
@@ -19,7 +20,7 @@
       --wa: #25d366;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -361,11 +362,15 @@
       margin-bottom: 14px;
     }
 
-    .wifi-qr-wrap img {
-      width: 190px;
-      height: 190px;
-      border-radius: 10px;
-      display: block;
+    .wifi-qr-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 12px;
+      min-height: 204px;
+      min-width: 204px;
     }
 
     .wifi-info-box {
@@ -396,6 +401,7 @@
       display: none !important;
     }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
   <main class="card">
@@ -587,7 +593,7 @@
       <p class="modal-sub">Scan the QR code or copy the password below</p>
 
       <div class="wifi-qr-wrap">
-        <img id="wifi-qr-img" alt="Wi-Fi QR Code" />
+        <div id="wifi-qr-box" class="wifi-qr-box" aria-label="Wi-Fi QR Code"></div>
       </div>
 
       <div class="wifi-info-box">
@@ -607,24 +613,49 @@
 
   <script>
     (function () {
+      const cfg = window.__CLIENT_CONFIG__ && typeof window.__CLIENT_CONFIG__ === "object"
+        ? window.__CLIENT_CONFIG__
+        : {};
       const params = new URLSearchParams(window.location.search);
 
-      const shopName = (params.get("name") || "Shop").trim();
-      const shopSub = (params.get("sub") || "Delhi open daily").trim();
-      const rawType = (params.get("type") || "shop").toLowerCase().trim();
-      const phoneRaw = (params.get("phone") || "").replace(/\D/g, "");
-      const webRaw = (params.get("web") || "").trim();
-      const igRaw = (params.get("ig") || "").trim();
-      const ytRaw = (params.get("yt") || params.get("youtube") || "").trim();
-      const menuRaw = (params.get("menu") || "").trim();
-      const wifiSsid = (params.get("wifi") || "").trim();
-      const wifiPass = (params.get("wifipass") || "").trim();
-      const placeId = (params.get("placeid") || "").trim();
-      const directLink = (params.get("link") || "").trim();
+      function getParam(key) {
+        if (Object.prototype.hasOwnProperty.call(cfg, key) && cfg[key] != null) {
+          return String(cfg[key]).trim();
+        }
+        return (params.get(key) || "").trim();
+      }
 
-      // Hide controls via URL: ?hide=web,ig,yt,menu,wifi,wa,contact,google,prompt
+      function safeHttpsUrl(raw) {
+        if (!raw) return "";
+        try {
+          const trimmed = String(raw).trim();
+          if (/^(javascript|data|vbscript|file|blob):/i.test(trimmed)) return "";
+          const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+          const u = new URL(candidate);
+          if (u.protocol !== "https:") return "";
+          if (u.username || u.password) return "";
+          return u.href;
+        } catch {
+          return "";
+        }
+      }
+
+      const shopName = (getParam("name") || "Shop").slice(0, 100);
+      const shopSub = (getParam("sub") || "Delhi open daily").slice(0, 140);
+      const rawType = (getParam("type") || "shop").toLowerCase();
+      const phoneRaw = getParam("phone").replace(/\D/g, "").slice(0, 15);
+      const webSafe = safeHttpsUrl(getParam("web"));
+      const igRaw = getParam("ig");
+      const ytRaw = getParam("yt") || getParam("youtube");
+      const menuSafe = safeHttpsUrl(getParam("menu"));
+      const wifiSsid = getParam("wifi").slice(0, 64);
+      const wifiPass = getParam("wifipass").slice(0, 128);
+      const placeId = getParam("placeid").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 120);
+      const directLinkSafe = safeHttpsUrl(getParam("link"));
+
+      // Hide controls via URL/config: ?hide=web,ig,yt,menu,wifi,wa,contact,google,prompt
       const hideSet = new Set(
-        (params.get("hide") || "")
+        getParam("hide")
           .toLowerCase()
           .split(",")
           .map((s) => s.trim())
@@ -633,7 +664,7 @@
 
       // ?prompt=0 or ?hide=prompt -> keeps all buttons intact, hides AI draft box
       const promptHidden =
-        params.get("prompt") === "0" ||
+        getParam("prompt") === "0" ||
         hideSet.has("prompt") ||
         hideSet.has("ai");
 
@@ -641,13 +672,13 @@
         if (!input) return { handle: "", url: "" };
         let cleaned = input.trim().split("?")[0].split("#")[0];
         let handle = "";
-        if (/^https?:\/\//i.test(cleaned) || cleaned.includes("instagram.com/")) {
+        if (/^https?:\/\//i.test(cleaned) || /instagram\.com\//i.test(cleaned)) {
           const m = cleaned.match(/instagram\.com\/([^/?#]+)/i);
           handle = m && m[1] ? m[1] : "";
         } else {
-          handle = cleaned.replace(/^@/, "").replace(/\/+$/, "");
+          handle = cleaned.replace(/^@+/, "").replace(/\/+$/, "");
         }
-        handle = handle.trim();
+        handle = handle.replace(/[^a-zA-Z0-9._]/g, "").slice(0, 30);
         return {
           handle,
           url: handle ? `https://www.instagram.com/${encodeURIComponent(handle)}/` : ""
@@ -658,13 +689,12 @@
         if (!input) return { label: "", url: "" };
         const cleaned = input.trim();
         if (/^https?:\/\//i.test(cleaned)) {
-          return { label: "Watch on YouTube", url: cleaned };
+          const safe = safeHttpsUrl(cleaned);
+          return safe ? { label: "Watch on YouTube", url: safe } : { label: "", url: "" };
         }
-        const handle = cleaned.replace(/^@/, "").replace(/\/+$/, "");
-        return {
-          label: `YouTube · @${handle}`,
-          url: `https://www.youtube.com/@${encodeURIComponent(handle)}`
-        };
+        const handle = cleaned.replace(/^@+/, "").replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 50);
+        const safe = handle ? safeHttpsUrl(`https://www.youtube.com/@${encodeURIComponent(handle)}`) : "";
+        return safe ? { label: `YouTube · @${handle}`, url: safe } : { label: "", url: "" };
       }
 
       function formatDisplayUrl(url) {
@@ -672,13 +702,13 @@
       }
 
       function escapeWifiValue(str) {
-        return str.replace(/([\\;,:"])/g, "\\$1");
+        return String(str).replace(/([\\;,:"])/g, "\\$1");
       }
 
       const igInfo = parseInstagram(igRaw);
       const ytInfo = parseYouTube(ytRaw);
       const googleReviewUrl =
-        directLink ||
+        directLinkSafe ||
         (placeId
           ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`
           : "");
@@ -699,20 +729,40 @@
       const webBtn = document.getElementById("web-btn");
       const contactBtn = document.getElementById("contact-btn");
 
-      // Wi-Fi button & modal
+      // Wi-Fi button, local QR & modal
       const wifiBackdrop = document.getElementById("wifi-modal-backdrop");
       const closeWifiBtn = document.getElementById("close-wifi-modal");
       const copyWifiBtn = document.getElementById("copy-wifi-btn");
       const wifiToast = document.getElementById("wifi-toast");
+      const wifiQrBox = document.getElementById("wifi-qr-box");
+      let wifiQrRendered = false;
+
+      function renderLocalWifiQr() {
+        if (wifiQrRendered || !wifiSsid) return;
+        wifiQrBox.innerHTML = "";
+        const wifiAuth = wifiPass ? "WPA" : "nopass";
+        const qrPayload = wifiPass
+          ? `WIFI:T:${wifiAuth};S:${escapeWifiValue(wifiSsid)};P:${escapeWifiValue(wifiPass)};;`
+          : `WIFI:T:nopass;S:${escapeWifiValue(wifiSsid)};;`;
+
+        if (typeof QRCode !== "undefined") {
+          new QRCode(wifiQrBox, {
+            text: qrPayload,
+            width: 184,
+            height: 184,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          wifiQrRendered = true;
+        } else {
+          wifiQrBox.textContent = "QR unavailable offline";
+        }
+      }
 
       if (wifiSsid && !hideSet.has("wifi")) {
         document.getElementById("wifi-sub").textContent = `Network · ${wifiSsid}`;
         document.getElementById("wifi-ssid-val").textContent = wifiSsid;
-
-        const wifiAuth = wifiPass ? "WPA" : "nopass";
-        const qrPayload = `WIFI:T:${wifiAuth};S:${escapeWifiValue(wifiSsid)};P:${escapeWifiValue(wifiPass)};;`;
-        document.getElementById("wifi-qr-img").src =
-          `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(qrPayload)}`;
 
         if (wifiPass) {
           document.getElementById("wifi-pass-val").textContent = wifiPass;
@@ -723,6 +773,7 @@
 
         wifiBtn.addEventListener("click", () => {
           wifiToast.textContent = "";
+          renderLocalWifiQr();
           wifiBackdrop.classList.add("open");
         });
 
@@ -762,7 +813,7 @@
           if (isAndroid) {
             e.preventDefault();
             window.location.href =
-              `intent://www.instagram.com/${igInfo.handle}/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=${encodeURIComponent(igInfo.url)};end`;
+              `intent://www.instagram.com/${encodeURIComponent(igInfo.handle)}/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=${encodeURIComponent(igInfo.url)};end`;
           }
         });
       } else {
@@ -777,12 +828,11 @@
         ytBtn.classList.add("hidden");
       }
 
-      // Menu button (supports Google Drive, PDF, or any website link)
-      if (menuRaw && !hideSet.has("menu")) {
-        const finalMenu = /^https?:\/\//i.test(menuRaw) ? menuRaw : `https://${menuRaw}`;
-        menuBtn.href = finalMenu;
+      // Menu button (supports Google Drive, PDF, or any safe HTTPS link)
+      if (menuSafe && !hideSet.has("menu")) {
+        menuBtn.href = menuSafe;
         document.getElementById("menu-sub").textContent =
-          finalMenu.includes("drive.google.com") ? "Open menu (PDF / Drive)" : formatDisplayUrl(finalMenu);
+          menuSafe.includes("drive.google.com") ? "Open menu (PDF / Drive)" : formatDisplayUrl(menuSafe);
       } else {
         menuBtn.classList.add("hidden");
       }
@@ -795,10 +845,9 @@
       }
 
       // Website button
-      if (webRaw && !hideSet.has("web") && !hideSet.has("website")) {
-        const finalWeb = /^https?:\/\//i.test(webRaw) ? webRaw : `https://${webRaw}`;
-        webBtn.href = finalWeb;
-        document.getElementById("web-sub").textContent = formatDisplayUrl(finalWeb);
+      if (webSafe && !hideSet.has("web") && !hideSet.has("website")) {
+        webBtn.href = webSafe;
+        document.getElementById("web-sub").textContent = formatDisplayUrl(webSafe);
       } else {
         webBtn.classList.add("hidden");
       }
@@ -806,13 +855,14 @@
       // Save contact (.vcf download)
       if (phoneRaw && !hideSet.has("contact") && !hideSet.has("call")) {
         contactBtn.addEventListener("click", () => {
+          const safeFn = shopName.replace(/[\r\n]+/g, " ");
           const vcard = [
             "BEGIN:VCARD",
             "VERSION:3.0",
-            `FN:${shopName}`,
-            `ORG:${shopName}`,
+            `FN:${safeFn}`,
+            `ORG:${safeFn}`,
             `TEL;TYPE=CELL:+${phoneRaw}`,
-            webRaw ? `URL:${/^https?:\/\//i.test(webRaw) ? webRaw : "https://" + webRaw}` : "",
+            webSafe ? `URL:${webSafe}` : "",
             "END:VCARD"
           ].filter(Boolean).join("\r\n");
 
@@ -820,7 +870,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
-          a.download = `${shopName.replace(/[^a-z0-9]+/gi, "_")}.vcf`;
+          a.download = `${safeFn.replace(/[^a-z0-9]+/gi, "_") || "contact"}.vcf`;
           document.body.appendChild(a);
           a.click();
           a.remove();
@@ -923,10 +973,15 @@
         ]
       };
 
-      const activeType = typeBanks[rawType] ? rawType : "shop";
-      const usedReviews = new Set(
-        JSON.parse(sessionStorage.getItem("ir_used_reviews") || "[]")
-      );
+      const activeType = Object.prototype.hasOwnProperty.call(typeBanks, rawType) ? rawType : "shop";
+      let initialUsed = [];
+      try {
+        initialUsed = JSON.parse(sessionStorage.getItem("ir_used_reviews") || "[]");
+        if (!Array.isArray(initialUsed)) initialUsed = [];
+      } catch {
+        initialUsed = [];
+      }
+      const usedReviews = new Set(initialUsed);
 
       function pick(arr) {
         return arr[Math.floor(Math.random() * arr.length)];
@@ -943,8 +998,9 @@
           const text = [line1, line2, extra, line3, line4].filter(Boolean).join(" ");
           if (!usedReviews.has(text)) {
             usedReviews.add(text);
-            const arr = Array.from(usedReviews).slice(-25);
-            sessionStorage.setItem("ir_used_reviews", JSON.stringify(arr));
+            try {
+              sessionStorage.setItem("ir_used_reviews", JSON.stringify(Array.from(usedReviews).slice(-25)));
+            } catch {}
             return text;
           }
         }
