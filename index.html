@@ -651,7 +651,6 @@
       const wifiSsid = getParam("wifi").slice(0, 64);
       const wifiPass = getParam("wifipass").slice(0, 128);
       const placeId = getParam("placeid").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 120);
-      const directLinkSafe = safeHttpsUrl(getParam("link"));
 
       // Hide controls via URL/config: ?hide=web,ig,yt,menu,wifi,wa,contact,google,prompt
       const hideSet = new Set(
@@ -707,11 +706,9 @@
 
       const igInfo = parseInstagram(igRaw);
       const ytInfo = parseYouTube(ytRaw);
-      const googleReviewUrl =
-        directLinkSafe ||
-        (placeId
-          ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`
-          : "");
+      const googleReviewUrl = placeId
+        ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`
+        : "";
 
       // Header & avatar
       document.title = `${shopName} — InstantRate`;
@@ -1113,6 +1110,8 @@
         }
         if (googleReviewUrl) {
           window.open(googleReviewUrl, "_blank", "noopener,noreferrer");
+        } else {
+          toastEl.textContent = "Google Place ID not configured.";
         }
       });
 
