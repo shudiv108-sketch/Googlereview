@@ -183,7 +183,7 @@
       text-transform: lowercase;
     }
 
-    /* Review Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -350,6 +350,48 @@
       min-height: 16px;
     }
 
+    /* Wi-Fi Modal Specific */
+    .wifi-qr-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+      background: #faf8f4;
+      border: 1px solid #f0ece4;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .wifi-qr-wrap img {
+      width: 190px;
+      height: 190px;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .wifi-info-box {
+      background: #faf8f4;
+      border: 1px solid #f0ece4;
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+
+    .wifi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .wifi-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -383,7 +425,24 @@
         <span class="chevron">›</span>
       </button>
 
-      <!-- 2. Instagram -->
+      <!-- 2. Free Wi-Fi -->
+      <button type="button" class="row-btn" id="wifi-btn">
+        <div class="icon-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+            <circle cx="12" cy="20" r="1" fill="#2563eb"/>
+          </svg>
+        </div>
+        <div class="row-text">
+          <div class="row-title">Free Wi-Fi</div>
+          <div class="row-sub" id="wifi-sub">Tap to view password &amp; QR</div>
+        </div>
+        <span class="chevron">›</span>
+      </button>
+
+      <!-- 3. Instagram -->
       <a class="row-btn" id="ig-btn" rel="noopener noreferrer">
         <div class="icon-box">
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
@@ -408,7 +467,39 @@
         <span class="chevron">›</span>
       </a>
 
-      <!-- 3. WhatsApp -->
+      <!-- 4. YouTube -->
+      <a class="row-btn" id="yt-btn" target="_blank" rel="noopener noreferrer">
+        <div class="icon-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/>
+            <polygon points="10,9 16,12 10,15" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="row-text">
+          <div class="row-title">Subscribe</div>
+          <div class="row-sub" id="yt-sub">YouTube</div>
+        </div>
+        <span class="chevron">›</span>
+      </a>
+
+      <!-- 5. Menu -->
+      <a class="row-btn" id="menu-btn" target="_blank" rel="noopener noreferrer">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <line x1="8" y1="7" x2="16" y2="7"/>
+            <line x1="8" y1="11" x2="16" y2="11"/>
+          </svg>
+        </div>
+        <div class="row-text">
+          <div class="row-title">View Menu</div>
+          <div class="row-sub" id="menu-sub">Browse our menu</div>
+        </div>
+        <span class="chevron">›</span>
+      </a>
+
+      <!-- 6. WhatsApp -->
       <a class="row-btn" id="wa-btn" target="_blank" rel="noopener noreferrer">
         <div class="icon-box">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -423,7 +514,7 @@
         <span class="chevron">›</span>
       </a>
 
-      <!-- 4. Website -->
+      <!-- 7. Website -->
       <a class="row-btn" id="web-btn" target="_blank" rel="noopener noreferrer">
         <div class="icon-box">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -438,7 +529,7 @@
         <span class="chevron">›</span>
       </a>
 
-      <!-- 5. Save Contact -->
+      <!-- 8. Save Contact -->
       <button type="button" class="row-btn" id="contact-btn">
         <div class="icon-box">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -486,6 +577,34 @@
     </div>
   </div>
 
+  <!-- Wi-Fi Modal -->
+  <div class="modal-backdrop" id="wifi-modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wifi-modal-title">
+      <div class="modal-head">
+        <h2 class="modal-title" id="wifi-modal-title">Connect to Wi-Fi</h2>
+        <button type="button" class="close-btn" id="close-wifi-modal" aria-label="Close">×</button>
+      </div>
+      <p class="modal-sub">Scan the QR code or copy the password below</p>
+
+      <div class="wifi-qr-wrap">
+        <img id="wifi-qr-img" alt="Wi-Fi QR Code" />
+      </div>
+
+      <div class="wifi-info-box">
+        <div class="wifi-label">Network Name (SSID)</div>
+        <div class="wifi-value" id="wifi-ssid-val"></div>
+      </div>
+
+      <div class="wifi-info-box" id="wifi-pass-box">
+        <div class="wifi-label">Password</div>
+        <div class="wifi-value" id="wifi-pass-val"></div>
+      </div>
+
+      <button type="button" class="action-btn btn-dark" id="copy-wifi-btn">Copy Password</button>
+      <div class="toast" id="wifi-toast"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
@@ -496,10 +615,14 @@
       const phoneRaw = (params.get("phone") || "").replace(/\D/g, "");
       const webRaw = (params.get("web") || "").trim();
       const igRaw = (params.get("ig") || "").trim();
+      const ytRaw = (params.get("yt") || params.get("youtube") || "").trim();
+      const menuRaw = (params.get("menu") || "").trim();
+      const wifiSsid = (params.get("wifi") || "").trim();
+      const wifiPass = (params.get("wifipass") || "").trim();
       const placeId = (params.get("placeid") || "").trim();
       const directLink = (params.get("link") || "").trim();
 
-      // Hide controls via URL: ?hide=web,ig,wa,contact,google,prompt
+      // Hide controls via URL: ?hide=web,ig,yt,menu,wifi,wa,contact,google,prompt
       const hideSet = new Set(
         (params.get("hide") || "")
           .toLowerCase()
@@ -508,13 +631,12 @@
           .filter(Boolean)
       );
 
-      // ?prompt=0 or ?hide=prompt -> keeps all buttons intact, hides AI draft box (only stars flow)
+      // ?prompt=0 or ?hide=prompt -> keeps all buttons intact, hides AI draft box
       const promptHidden =
         params.get("prompt") === "0" ||
         hideSet.has("prompt") ||
         hideSet.has("ai");
 
-      // Parse Instagram handle cleanly so profile opens directly
       function parseInstagram(input) {
         if (!input) return { handle: "", url: "" };
         let cleaned = input.trim().split("?")[0].split("#")[0];
@@ -532,11 +654,29 @@
         };
       }
 
+      function parseYouTube(input) {
+        if (!input) return { label: "", url: "" };
+        const cleaned = input.trim();
+        if (/^https?:\/\//i.test(cleaned)) {
+          return { label: "Watch on YouTube", url: cleaned };
+        }
+        const handle = cleaned.replace(/^@/, "").replace(/\/+$/, "");
+        return {
+          label: `YouTube · @${handle}`,
+          url: `https://www.youtube.com/@${encodeURIComponent(handle)}`
+        };
+      }
+
       function formatDisplayUrl(url) {
         return url.replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/$/, "");
       }
 
+      function escapeWifiValue(str) {
+        return str.replace(/([\\;,:"])/g, "\\$1");
+      }
+
       const igInfo = parseInstagram(igRaw);
+      const ytInfo = parseYouTube(ytRaw);
       const googleReviewUrl =
         directLink ||
         (placeId
@@ -551,12 +691,69 @@
 
       // Buttons
       const googleBtn = document.getElementById("google-btn");
+      const wifiBtn = document.getElementById("wifi-btn");
       const igBtn = document.getElementById("ig-btn");
+      const ytBtn = document.getElementById("yt-btn");
+      const menuBtn = document.getElementById("menu-btn");
       const waBtn = document.getElementById("wa-btn");
       const webBtn = document.getElementById("web-btn");
       const contactBtn = document.getElementById("contact-btn");
 
-      // Instagram link with Android intent deep-link to exact profile
+      // Wi-Fi button & modal
+      const wifiBackdrop = document.getElementById("wifi-modal-backdrop");
+      const closeWifiBtn = document.getElementById("close-wifi-modal");
+      const copyWifiBtn = document.getElementById("copy-wifi-btn");
+      const wifiToast = document.getElementById("wifi-toast");
+
+      if (wifiSsid && !hideSet.has("wifi")) {
+        document.getElementById("wifi-sub").textContent = `Network · ${wifiSsid}`;
+        document.getElementById("wifi-ssid-val").textContent = wifiSsid;
+
+        const wifiAuth = wifiPass ? "WPA" : "nopass";
+        const qrPayload = `WIFI:T:${wifiAuth};S:${escapeWifiValue(wifiSsid)};P:${escapeWifiValue(wifiPass)};;`;
+        document.getElementById("wifi-qr-img").src =
+          `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(qrPayload)}`;
+
+        if (wifiPass) {
+          document.getElementById("wifi-pass-val").textContent = wifiPass;
+        } else {
+          document.getElementById("wifi-pass-box").classList.add("hidden");
+          copyWifiBtn.classList.add("hidden");
+        }
+
+        wifiBtn.addEventListener("click", () => {
+          wifiToast.textContent = "";
+          wifiBackdrop.classList.add("open");
+        });
+
+        closeWifiBtn.addEventListener("click", () => {
+          wifiBackdrop.classList.remove("open");
+        });
+
+        wifiBackdrop.addEventListener("click", (e) => {
+          if (e.target === wifiBackdrop) wifiBackdrop.classList.remove("open");
+        });
+
+        copyWifiBtn.addEventListener("click", async () => {
+          if (!wifiPass) return;
+          try {
+            await navigator.clipboard.writeText(wifiPass);
+            wifiToast.textContent = "Password copied!";
+          } catch (_) {
+            const temp = document.createElement("input");
+            temp.value = wifiPass;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            temp.remove();
+            wifiToast.textContent = "Password copied!";
+          }
+        });
+      } else {
+        wifiBtn.classList.add("hidden");
+      }
+
+      // Instagram link with Android intent deep-link
       if (igInfo.url && !hideSet.has("ig") && !hideSet.has("instagram")) {
         igBtn.href = igInfo.url;
         document.getElementById("ig-sub").textContent = `Instagram · @${igInfo.handle}`;
@@ -570,6 +767,24 @@
         });
       } else {
         igBtn.classList.add("hidden");
+      }
+
+      // YouTube button
+      if (ytInfo.url && !hideSet.has("yt") && !hideSet.has("youtube")) {
+        ytBtn.href = ytInfo.url;
+        document.getElementById("yt-sub").textContent = ytInfo.label;
+      } else {
+        ytBtn.classList.add("hidden");
+      }
+
+      // Menu button (supports Google Drive, PDF, or any website link)
+      if (menuRaw && !hideSet.has("menu")) {
+        const finalMenu = /^https?:\/\//i.test(menuRaw) ? menuRaw : `https://${menuRaw}`;
+        menuBtn.href = finalMenu;
+        document.getElementById("menu-sub").textContent =
+          finalMenu.includes("drive.google.com") ? "Open menu (PDF / Drive)" : formatDisplayUrl(finalMenu);
+      } else {
+        menuBtn.classList.add("hidden");
       }
 
       // WhatsApp button
@@ -620,7 +835,7 @@
         googleBtn.classList.add("hidden");
       }
 
-      // 1,000+ unique review generator across cafe, salon, restaurant, clinic, opticals, shop
+      // Unique review generator
       const openings = [
         `Had a really great experience at ${shopName}.`,
         `Visited ${shopName} today and was genuinely impressed.`,
@@ -677,7 +892,20 @@
           "Clean waiting area and punctual appointment handling.",
           "Felt genuinely cared for with clear follow-up advice.",
           "Calm, reassuring environment that puts patients at ease.",
-          "Transparent process and very professional care."
+          "Transparent process and very professional care.",
+          "Diagnosis and treatment plan were explained in simple terms.",
+          "Hygiene standards inside the clinic are really well maintained.",
+          "The doctor listened carefully to every concern before advising.",
+          "Very supportive nursing and reception staff throughout the visit.",
+          "Hardly had to wait—appointments seem well organized here.",
+          "No unnecessary tests or rush, just honest medical guidance.",
+          "Proper cleanliness, sanitized equipment, and neat surroundings.",
+          "Felt comfortable asking questions and got clear answers.",
+          "Follow-up instructions and prescriptions were super clear.",
+          "A trustworthy clinic with genuine care for patients.",
+          "Calm atmosphere that really helps reduce stress during visits.",
+          "Billing and consultation charges were completely transparent.",
+          "Very polite front desk who made registration quick and easy."
         ],
         opticals: [
           "Accurate eye checkup and really helpful frame suggestions.",
@@ -723,7 +951,7 @@
         return `${pick(openings)} ${pick(specific)} ${pick(staffLines)} ${pick(closings)}`;
       }
 
-      // Modal & Stars Logic
+      // Rating Modal & Stars Logic
       const backdrop = document.getElementById("modal-backdrop");
       const closeModalBtn = document.getElementById("close-modal");
       const starPicker = document.getElementById("star-picker");
@@ -772,7 +1000,6 @@
         });
 
         if (rating >= 4) {
-          // If AI prompt is hidden via ?prompt=0 or ?hide=prompt -> redirect directly after tapping 4-5 stars
           if (promptHidden) {
             ratingStatus.textContent = `Thanks for ${rating} stars! Opening Google Reviews...`;
             draftArea.classList.remove("show");
