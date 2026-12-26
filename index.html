@@ -505,6 +505,23 @@
         <span class="chevron">›</span>
       </a>
 
+      <!-- 5b. Price List -->
+      <a class="row-btn" id="pricelist-btn" target="_blank" rel="noopener noreferrer">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="16" y2="17"/>
+          </svg>
+        </div>
+        <div class="row-text">
+          <div class="row-title">Price list</div>
+          <div class="row-sub" id="pricelist-sub">View prices (PDF / Drive)</div>
+        </div>
+        <span class="chevron">›</span>
+      </a>
+
       <!-- 6. WhatsApp -->
       <a class="row-btn" id="wa-btn" target="_blank" rel="noopener noreferrer">
         <div class="icon-box">
@@ -648,6 +665,7 @@
       const igRaw = getParam("ig");
       const ytRaw = getParam("yt") || getParam("youtube");
       const menuSafe = safeHttpsUrl(getParam("menu"));
+      const priceListSafe = safeHttpsUrl(getParam("pricelist") || getParam("price"));
       const wifiSsid = getParam("wifi").slice(0, 64);
       const wifiPass = getParam("wifipass").slice(0, 128);
       const placeId = getParam("placeid").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 120);
@@ -722,6 +740,7 @@
       const igBtn = document.getElementById("ig-btn");
       const ytBtn = document.getElementById("yt-btn");
       const menuBtn = document.getElementById("menu-btn");
+      const priceListBtn = document.getElementById("pricelist-btn");
       const waBtn = document.getElementById("wa-btn");
       const webBtn = document.getElementById("web-btn");
       const contactBtn = document.getElementById("contact-btn");
@@ -832,6 +851,16 @@
           menuSafe.includes("drive.google.com") ? "Open menu (PDF / Drive)" : formatDisplayUrl(menuSafe);
       } else {
         menuBtn.classList.add("hidden");
+      }
+
+      // Price List button (supports Google Drive, PDF, or any safe HTTPS link)
+      if (priceListSafe && !hideSet.has("pricelist") && !hideSet.has("price")) {
+        priceListBtn.href = priceListSafe;
+        const isDriveOrPdf = priceListSafe.includes("drive.google.com") || /\.pdf($|\?)/i.test(priceListSafe);
+        document.getElementById("pricelist-sub").textContent =
+          isDriveOrPdf ? "Open price list (PDF / Drive)" : formatDisplayUrl(priceListSafe);
+      } else {
+        priceListBtn.classList.add("hidden");
       }
 
       // WhatsApp button
@@ -970,6 +999,29 @@
         ]
       };
 
+      const salonReviews = [
+        "Had a really nice experience here. The staff was polite and welcoming. The service was done with proper care and I felt comfortable throughout. Will definitely visit again!",
+        "Finally found a salon nearby that I actually liked. The ambience is beautiful, everything was clean and the staff was very friendly. Overall a good experience.",
+        "Yahan experience kaafi achha raha. Staff bahut cooperative hai aur service bhi achhi thi. Ambience bhi kaafi premium hai. Definitely coming back!",
+        "Visited for a haircut and really liked the overall experience. The stylist was patient, understood what I wanted and gave me a neat finish. Happy with the result.",
+        "Very nice place with a lovely atmosphere. Staff behaviour is really good and they make sure you are comfortable. Had a relaxing experience here.",
+        "Aaj yahan visit kiya and honestly experience achha raha. Jagah kaafi clean hai, staff friendly hai aur overall service bhi satisfying thi. Thank you team!",
+        "I usually get a little confused choosing services, but the team here explained everything nicely. Nobody was rushing or forcing anything. Really appreciated that.",
+        "Good experience overall. The place is beautifully done and the staff is welcoming. It’s nice to have such a great spot in the neighbourhood.",
+        "Hair spa ka experience kaafi relaxing tha. Staff ne achhe se service di and the whole experience was very comfortable. Would love to visit again.",
+        "First time visiting this place and I was pleasantly surprised. Loved the interiors, cleanliness and the way the team attended to customers. Keep up the good work!",
+        "Facial karwaya and it was a really nice experience. The staff was gentle and explained the process properly. Overall quite happy with the service.",
+        "Honestly, a good experience after a long time. No unnecessary upselling, polite staff and a comfortable environment. These little things matter a lot.",
+        "This is a beautiful place. The team is professional but also very friendly. Service was smooth and the place has a really nice vibe.",
+        "Had a lovely experience here. Everything was well organised and the staff made sure I was comfortable. Definitely one of the nicer places around.",
+        "Mujhe yahan ka staff behaviour bahut achha laga. Sab patiently baat karte hain aur properly guide karte hain. Overall experience was really good.",
+        "Visited here with a little expectation and came back quite happy. The place is clean, nicely maintained and the team is welcoming. Worth visiting.",
+        "Service achhi thi aur staff bhi kaafi sweet hai. Interior bhi bahut sundar hai. Overall ek comfortable aur positive experience raha.",
+        "What I liked most was the attention to detail. The team was attentive and didn’t make the experience feel rushed. Would happily recommend based on my experience.",
+        "A very pleasant visit. The staff was courteous, the place was spotless and everything felt well managed. Looking forward to trying more services here.",
+        "Yahan first visit thi and it was nice. Good ambience, friendly people and a comfortable experience. Wishing the team all the best!"
+      ];
+
       const activeType = Object.prototype.hasOwnProperty.call(typeBanks, rawType) ? rawType : "shop";
       let initialUsed = [];
       try {
@@ -985,6 +1037,16 @@
       }
 
       function generateUniqueReview() {
+        if (activeType === "salon") {
+          const unused = salonReviews.filter((r) => !usedReviews.has(r));
+          const pool = unused.length > 0 ? unused : salonReviews;
+          const chosen = pick(pool);
+          usedReviews.add(chosen);
+          try {
+            sessionStorage.setItem("ir_used_reviews", JSON.stringify(Array.from(usedReviews).slice(-25)));
+          } catch {}
+          return chosen;
+        }
         const specific = typeBanks[activeType];
         for (let i = 0; i < 30; i++) {
           const line1 = pick(openings);
