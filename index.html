@@ -572,7 +572,7 @@
       </button>
     </div>
 
-    <div class="footer" id="footer-brand">instantrate</div>
+    <div class="footer" id="footer-brand">Tap Reviews</div>
   </main>
 
   <!-- Rating & Review Modal -->
@@ -990,6 +990,28 @@
           "Proper frame fitting and comfortable adjustment.",
           "Fair pricing on both eyewear and quality lenses."
         ],
+        cloth: [
+          "Good quality cloth with soft texture and neat stitching.",
+          "Loved the handmade clothes collection here.",
+          "Good quality cloth, doesn't lose shape after wash.",
+          "Authentic handmade clothes with rich fabric feel.",
+          "Very good quality cloth at reasonable prices.",
+          "Unique handmade clothes that stand out from regular stores.",
+          "Breathable, good quality cloth ideal for all-day wear.",
+          "Fine craftsmanship in their handmade clothes.",
+          "Good quality cloth and color stays intact.",
+          "Super comfortable handmade clothes with great fitting.",
+          "Good quality cloth, zero irritation on skin.",
+          "Handmade clothes here have real character and warmth.",
+          "Great variety of good quality cloth and festive wear.",
+          "Carefully finished handmade clothes worth every rupee.",
+          "Good quality cloth—feels premium on touch.",
+          "Loved the handwoven and handmade clothes options.",
+          "Neat seams and good quality cloth across racks.",
+          "Handmade clothes with thoughtful embroidery and design.",
+          "Reliable shop for good quality cloth in the area.",
+          "Fresh stock of handmade clothes and everyday fabrics."
+        ],
         shop: [
           "Good quality products and a very neat display.",
           "Easy, hassle-free billing and genuine suggestions.",
@@ -998,6 +1020,29 @@
           "Smooth buying experience from start to finish."
         ]
       };
+
+      const clothReviews = [
+        "Good quality cloth!",
+        "Loved the handmade clothes here.",
+        "Good quality cloth and nice fitting.",
+        "Authentic handmade clothes, very happy.",
+        "Great collection of good quality cloth.",
+        "Soft, good quality cloth at fair rates.",
+        "Handmade clothes look super classy.",
+        "Good quality cloth—worth visiting.",
+        "Best handmade clothes around here.",
+        "Clean racks and good quality cloth.",
+        "Bought good quality cloth today. The fabric feels genuinely rich, soft, and durable, and the shopkeeper helped me pick the right shade without any rush.",
+        "Really impressed with the handmade clothes here. You can clearly see the craftsmanship in the stitching and weave, and it feels much better than mass-produced wear.",
+        "Good quality cloth and great service. I picked up a few daily-wear pieces plus some handmade clothes for family, and everyone loved the comfort and finish.",
+        "Agar aapko good quality cloth chahiye toh ye jagah best hai. Fabric ka feel kaafi premium hai aur handmade clothes ki variety bhi kaafi unique lagti hai.",
+        "Visited for festive shopping and ended up loving their handmade clothes. Every piece has neat finishing, and the good quality cloth holds up nicely even after washing.",
+        "Honest pricing for genuinely good quality cloth. The team suggested matching options patiently, and their handmade clothes easily stand out in a crowd.",
+        "Super happy with my purchase! The good quality cloth is breathable and comfortable all day, and the handmade clothes give such a traditional yet fresh look.",
+        "Yahan ka collection kaafi acha hai, especially handmade clothes. Saath hi good quality cloth milta hai jo budget ke hisaab se kaafi value for money hai.",
+        "Found both everyday essentials and special handmade clothes under one roof. Good quality cloth, zero pushy sales, and a very smooth billing experience.",
+        "A reliable cloth shop with good quality cloth and thoughtful handmade clothes. The colors stay vibrant, fitting is accurate, and I will definitely shop here again."
+      ];
 
       const salonReviews = [
         "Had a really nice experience here. The staff was polite and welcoming. The service was done with proper care and I felt comfortable throughout. Will definitely visit again!",
@@ -1022,7 +1067,11 @@
         "Yahan first visit thi and it was nice. Good ambience, friendly people and a comfortable experience. Wishing the team all the best!"
       ];
 
-      const activeType = Object.prototype.hasOwnProperty.call(typeBanks, rawType) ? rawType : "shop";
+      const normalizedType =
+        rawType === "clothing" || rawType === "clothshop" || rawType === "cloth_shop" || rawType === "garments"
+          ? "cloth"
+          : rawType;
+      const activeType = Object.prototype.hasOwnProperty.call(typeBanks, normalizedType) ? normalizedType : "shop";
       let initialUsed = [];
       try {
         initialUsed = JSON.parse(sessionStorage.getItem("ir_used_reviews") || "[]");
@@ -1040,6 +1089,33 @@
         if (activeType === "salon") {
           const unused = salonReviews.filter((r) => !usedReviews.has(r));
           const pool = unused.length > 0 ? unused : salonReviews;
+          const chosen = pick(pool);
+          usedReviews.add(chosen);
+          try {
+            sessionStorage.setItem("ir_used_reviews", JSON.stringify(Array.from(usedReviews).slice(-25)));
+          } catch {}
+          return chosen;
+        }
+        if (activeType === "cloth") {
+          const specific = typeBanks.cloth;
+          const combined = [];
+          for (let i = 0; i < 12; i++) {
+            const shortLine = pick(clothReviews.slice(0, 10));
+            combined.push(shortLine);
+          }
+          for (let i = 0; i < 10; i++) {
+            combined.push(pick(clothReviews.slice(10)));
+          }
+          for (let i = 0; i < 30; i++) {
+            const line1 = pick(openings);
+            const line2 = pick(specific);
+            const line3 = pick(staffLines);
+            const line4 = pick(closings);
+            const extra = Math.random() > 0.45 ? pick(specific.filter((x) => x !== line2)) : "";
+            combined.push([line1, line2, extra, line3, line4].filter(Boolean).join(" "));
+          }
+          const unused = combined.filter((r) => !usedReviews.has(r));
+          const pool = unused.length > 0 ? unused : combined;
           const chosen = pick(pool);
           usedReviews.add(chosen);
           try {
